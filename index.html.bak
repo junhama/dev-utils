@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevUtils - 開発者ユーティリティ</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+  <header>
+    <h1>DevUtils</h1>
+    <p>開発者向けユーティリティツール</p>
+  </header>
+
+  <main>
+    <nav class="tabs">
+      <button class="tab active" data-tool="json">JSON</button>
+      <button class="tab" data-tool="base64">Base64</button>
+      <button class="tab" data-tool="url">URL</button>
+      <button class="tab" data-tool="timestamp">タイムスタンプ</button>
+      <button class="tab" data-tool="regex">正規表現</button>
+    </nav>
+
+    <!-- JSON Formatter/Validator -->
+    <section id="json" class="tool-panel active">
+      <h2>JSON フォーマッタ / バリデーター</h2>
+      <div class="tool-content">
+        <div class="input-group">
+          <label for="json-input">入力</label>
+          <textarea id="json-input" placeholder="JSONを入力..."></textarea>
+        </div>
+        <div class="actions">
+          <button id="json-format" class="btn primary">整形</button>
+          <button id="json-minify" class="btn">圧縮</button>
+          <button id="json-validate" class="btn">検証</button>
+          <button id="json-clear" class="btn secondary">クリア</button>
+        </div>
+        <div class="output-group">
+          <label for="json-output">出力</label>
+          <textarea id="json-output" readonly></textarea>
+        </div>
+      </div>
+      <div class="status" id="json-status"></div>
+    </section>
+
+    <!-- Base64 Encoder/Decoder -->
+    <section id="base64" class="tool-panel">
+      <h2>Base64 エンコーダ / デコーダ</h2>
+      <div class="tool-content">
+        <div class="input-group">
+          <label for="base64-input">入力</label>
+          <textarea id="base64-input" placeholder="テキストまたはBase64文字列を入力..."></textarea>
+        </div>
+        <div class="actions">
+          <button id="base64-encode" class="btn primary">エンコード</button>
+          <button id="base64-decode" class="btn primary">デコード</button>
+          <button id="base64-clear" class="btn secondary">クリア</button>
+        </div>
+        <div class="output-group">
+          <label for="base64-output">出力</label>
+          <textarea id="base64-output" readonly></textarea>
+        </div>
+      </div>
+      <div class="status" id="base64-status"></div>
+    </section>
+
+    <!-- URL Encoder/Decoder -->
+    <section id="url" class="tool-panel">
+      <h2>URL エンコーダ / デコーダ</h2>
+      <div class="tool-content">
+        <div class="input-group">
+          <label for="url-input">入力</label>
+          <textarea id="url-input" placeholder="URLまたはエンコードされた文字列を入力..."></textarea>
+        </div>
+        <div class="actions">
+          <button id="url-encode" class="btn primary">エンコード</button>
+          <button id="url-decode" class="btn primary">デコード</button>
+          <button id="url-parse" class="btn">パラメータ解析</button>
+          <button id="url-clear" class="btn secondary">クリア</button>
+        </div>
+        <div class="output-group">
+          <label for="url-output">出力</label>
+          <textarea id="url-output" readonly></textarea>
+        </div>
+        <div id="url-params" class="params-panel hidden">
+          <h3>クエリパラメータ</h3>
+          <table>
+            <thead><tr><th>キー</th><th>値</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="status" id="url-status"></div>
+    </section>
+
+    <!-- Timestamp Converter -->
+    <section id="timestamp" class="tool-panel">
+      <h2>タイムスタンプ コンバータ</h2>
+      <div class="tool-content">
+        <div class="converter-grid">
+          <div class="converter-item">
+            <label>Unixタイムスタンプ (秒)</label>
+            <input type="number" id="ts-unix" placeholder="例: 1713523200">
+            <button id="ts-from-unix" class="btn small">変換</button>
+          </div>
+          <div class="converter-item">
+            <label>Unixタイムスタンプ (ミリ秒)</label>
+            <input type="number" id="ts-unix-ms" placeholder="例: 1713523200000">
+            <button id="ts-from-unix-ms" class="btn small">変換</button>
+          </div>
+          <div class="converter-item">
+            <label>日時 (ISO 8601)</label>
+            <input type="datetime-local" id="ts-datetime">
+            <button id="ts-to-unix" class="btn small">変換</button>
+          </div>
+        </div>
+        <div class="quick-actions">
+          <button id="ts-now" class="btn">現在時刻</button>
+          <button id="ts-copy" class="btn secondary">コピー</button>
+        </div>
+        <div class="output-group">
+          <label>結果</label>
+          <textarea id="ts-output" readonly></textarea>
+        </div>
+      </div>
+      <div class="status" id="ts-status"></div>
+    </section>
+
+    <!-- Regex Tester -->
+    <section id="regex" class="tool-panel">
+      <h2>正規表現テスター</h2>
+      <div class="tool-content">
+        <div class="regex-input-row">
+          <input type="text" id="regex-pattern" placeholder="正規表現パターン (例: \d+)">
+          <div class="regex-flags">
+            <label><input type="checkbox" id="regex-g" checked> g</label>
+            <label><input type="checkbox" id="regex-i"> i</label>
+            <label><input type="checkbox" id="regex-m"> m</label>
+          </div>
+        </div>
+        <div class="input-group">
+          <label for="regex-test">テスト文字列</label>
+          <textarea id="regex-test" placeholder="マッチングテスト用の文字列..."></textarea>
+        </div>
+        <div class="actions">
+          <button id="regex-test-btn" class="btn primary">マッチ確認</button>
+          <button id="regex-clear" class="btn secondary">クリア</button>
+        </div>
+        <div class="output-group">
+          <label>結果</label>
+          <div id="regex-output" class="regex-result"></div>
+        </div>
+        <div id="regex-matches" class="matches-panel hidden">
+          <h3>マッチ一覧</h3>
+          <ul></ul>
+        </div>
+      </div>
+      <div class="status" id="regex-status"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2024 DevUtils - 開発者向けユーティリティ</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
